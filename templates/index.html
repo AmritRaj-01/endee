@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Document Search</title>
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    margin-top:100px;
+}
+input{
+    width:300px;
+    padding:10px;
+}
+button{
+    padding:10px 20px;
+}
+#result{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>AI Document Search</h2>
+
+<input type="text" id="query" placeholder="Enter your query">
+<button onclick="search()">Search</button>
+
+<div id="result"></div>
+
+<script>
+async function search(){
+    let query=document.getElementById("query").value;
+
+    let response=await fetch("http://127.0.0.1:5000/search",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({query:query})
+    });
+
+    let data=await response.json();
+    document.getElementById("result").innerHTML=
+    "<h3>Result:</h3>"+JSON.stringify(data);
+}
+</script>
+
+</body>
+</html>
